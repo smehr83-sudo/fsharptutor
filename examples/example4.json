@@ -1,0 +1,12 @@
+{
+  "code": "let x = ref 42\nlet y = ref 42\nlet z = x",
+  "stack": [
+    { "name": "x", "slot": { "ptr": "h1" } },
+    { "name": "y", "slot": { "ptr": "h2" } },
+    { "name": "z", "slot": { "ptr": "h1" } }
+  ],
+  "heap": [
+    { "id": "h1", "kind": "ref", "slots": [ { "int": 42 } ] },
+    { "id": "h2", "kind": "ref", "slots": [ { "int": 42 } ] }
+  ]
+}

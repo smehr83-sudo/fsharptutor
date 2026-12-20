@@ -1,0 +1,25 @@
+{
+  "code": "let x = 17\nlet L1 = [1; 2; 3; 4]\nlet hd = List.head L1\nlet tl = List.tail L1\nlet L2 = L1 @ [5]\nlet L3 = 0 :: L1",
+  "stack": [
+    { "name": "x",  "slot": { "int": 17 } },
+    { "name": "L1", "slot": { "ptr": "h1" } },
+    { "name": "hd", "slot": { "int": 1 } },
+    { "name": "tl", "slot": { "ptr": "h2" } },
+    { "name": "L2", "slot": { "ptr": "h5" } },
+    { "name": "L3", "slot": { "ptr": "h10" } }
+  ],
+  "heap": [
+    { "id": "h1",  "kind": "listnode", "slots": [ { "int": 1 }, { "ptr": "h2" } ] },
+    { "id": "h2",  "kind": "listnode", "slots": [ { "int": 2 }, { "ptr": "h3" } ] },
+    { "id": "h3",  "kind": "listnode", "slots": [ { "int": 3 }, { "ptr": "h4" } ] },
+    { "id": "h4",  "kind": "listnode", "slots": [ { "int": 4 }, { "nil": true } ] },
+
+    { "id": "h5",  "kind": "listnode", "slots": [ { "int": 1 }, { "ptr": "h6" } ] },
+    { "id": "h6",  "kind": "listnode", "slots": [ { "int": 2 }, { "ptr": "h7" } ] },
+    { "id": "h7",  "kind": "listnode", "slots": [ { "int": 3 }, { "ptr": "h8" } ] },
+    { "id": "h8",  "kind": "listnode", "slots": [ { "int": 4 }, { "ptr": "h9" } ] },
+    { "id": "h9",  "kind": "listnode", "slots": [ { "int": 5 }, { "nil": true } ] },
+
+    { "id": "h10", "kind": "listnode", "slots": [ { "int": 0 }, { "ptr": "h1" } ] }
+  ]
+}

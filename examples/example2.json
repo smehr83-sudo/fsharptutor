@@ -1,0 +1,20 @@
+{
+  "code": "let L = [[1; 2]; [3]; [4; 5; 6]]",
+  "stack": [
+    { "name": "L", "slot": { "ptr": "h1" } }
+  ],
+  "heap": [
+    { "id": "h1", "kind": "listnode", "slots": [ { "ptr": "h4" }, { "ptr": "h2" } ] },
+    { "id": "h2", "kind": "listnode", "slots": [ { "ptr": "h6" }, { "ptr": "h3" } ] },
+    { "id": "h3", "kind": "listnode", "slots": [ { "ptr": "h7" }, { "nil": true } ] },
+
+    { "id": "h4", "kind": "listnode", "slots": [ { "int": 1 }, { "ptr": "h5" } ] },
+    { "id": "h5", "kind": "listnode", "slots": [ { "int": 2 }, { "nil": true } ] },
+
+    { "id": "h6", "kind": "listnode", "slots": [ { "int": 3 }, { "nil": true } ] },
+
+    { "id": "h7", "kind": "listnode", "slots": [ { "int": 4 }, { "ptr": "h8" } ] },
+    { "id": "h8", "kind": "listnode", "slots": [ { "int": 5 }, { "ptr": "h9" } ] },
+    { "id": "h9", "kind": "listnode", "slots": [ { "int": 6 }, { "nil": true } ] }
+  ]
+}

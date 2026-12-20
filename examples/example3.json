@@ -1,0 +1,13 @@
+{
+  "code": "let LT = [(1, 2); (3, 4)]",
+  "stack": [
+    { "name": "LT", "slot": { "ptr": "h1" } }
+  ],
+  "heap": [
+    { "id": "h1", "kind": "listnode", "slots": [ { "ptr": "h3" }, { "ptr": "h2" } ] },
+    { "id": "h2", "kind": "listnode", "slots": [ { "ptr": "h4" }, { "nil": true } ] },
+
+    { "id": "h3", "kind": "tuple", "slots": [ { "int": 1 }, { "int": 2 } ] },
+    { "id": "h4", "kind": "tuple", "slots": [ { "int": 3 }, { "int": 4 } ] }
+  ]
+}

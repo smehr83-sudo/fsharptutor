@@ -1,0 +1,19 @@
+{
+  "code": "let a = 10\nlet b = (a, a + 5)\nlet c = [b; (0, a); (1, 2)]\nmatch c with\n| [] -> 0\n| hd :: tl -> 1",
+  "stack": [
+    { "name": "a",  "slot": { "int": 10 } },
+    { "name": "b",  "slot": { "ptr": "h1" } },
+    { "name": "c",  "slot": { "ptr": "h4" } },
+    { "name": "hd", "slot": { "ptr": "h1" } },
+    { "name": "tl", "slot": { "ptr": "h5" } }
+  ],
+  "heap": [
+    { "id": "h1", "kind": "tuple", "slots": [ { "int": 10 }, { "int": 15 } ] },
+    { "id": "h2", "kind": "tuple", "slots": [ { "int": 0 },  { "int": 10 } ] },
+    { "id": "h3", "kind": "tuple", "slots": [ { "int": 1 },  { "int": 2 } ] },
+
+    { "id": "h4", "kind": "listnode", "slots": [ { "ptr": "h1" }, { "ptr": "h5" } ] },
+    { "id": "h5", "kind": "listnode", "slots": [ { "ptr": "h2" }, { "ptr": "h6" } ] },
+    { "id": "h6", "kind": "listnode", "slots": [ { "ptr": "h3" }, { "nil": true } ] }
+  ]
+}

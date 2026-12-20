@@ -1,0 +1,15 @@
+{
+  "code": "let x = ref 10\nlet myrefs = [x; x; ref 40]",
+  "stack": [
+    { "name": "x",      "slot": { "ptr": "h1" } },
+    { "name": "myrefs", "slot": { "ptr": "h3" } }
+  ],
+  "heap": [
+    { "id": "h1", "kind": "ref", "slots": [ { "int": 10 } ] },
+    { "id": "h2", "kind": "ref", "slots": [ { "int": 40 } ] },
+
+    { "id": "h3", "kind": "listnode", "slots": [ { "ptr": "h1" }, { "ptr": "h4" } ] },
+    { "id": "h4", "kind": "listnode", "slots": [ { "ptr": "h1" }, { "ptr": "h5" } ] },
+    { "id": "h5", "kind": "listnode", "slots": [ { "ptr": "h2" }, { "nil": true } ] }
+  ]
+}

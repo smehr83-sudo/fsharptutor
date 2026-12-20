@@ -1,0 +1,13 @@
+{
+  "code": "let a = ref 4\nlet pair = (a, a.Value)\nlet (b, c) = pair\nb.Value <- 9",
+  "stack": [
+    { "name": "a",    "slot": { "ptr": "h1" } },
+    { "name": "pair", "slot": { "ptr": "h2" } },
+    { "name": "b",    "slot": { "ptr": "h1" } },
+    { "name": "c",    "slot": { "int": 4 } }
+  ],
+  "heap": [
+    { "id": "h1", "kind": "ref",   "slots": [ { "int": 9 } ] },
+    { "id": "h2", "kind": "tuple", "slots": [ { "ptr": "h1" }, { "int": 4 } ] }
+  ]
+}

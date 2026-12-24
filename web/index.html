@@ -73,6 +73,13 @@ function makeBox(boxId, labelText, slots, extraClass) {
     return box;
 }
 
+function findMid(element) {
+    const rect = element.getBoundingClientRect();
+    const x = rect.left + 1/2 * rect.width;
+    const y = rect.top + 1/2 * rect.height;
+    return { x: x, y: y};
+}
+
 function render(data) {
     document.getElementById("code").textContent = data.code;
 
@@ -103,6 +110,7 @@ document.getElementById("picker").addEventListener("chagne", async (event) => {
         message.textContent = "Could not open that file: " + err.message;
     }
 });
+
 
 </script>
 </body>

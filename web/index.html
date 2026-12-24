@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F# memory viewer</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; background: #fff; color: #222; }
+  pre { background: #f4f4f4; padding: 10px; }
+  h2 { margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+ 
+  .box { border: 2px solid #333; background: #fff; }
+  .label { background: #eee; padding: 2px 8px; font-size: 12px; border-bottom: 1px solid #333; }
+ 
+  .cells { display: flex; }                       /* list nodes and refs: side by side */
+  .cell { padding: 6px 10px; min-width: 28px; text-align: center; border-right: 1px solid #333; }
+  .cell:last-child { border-right: none; }
+ 
+  .tuple .cells { flex-direction: column; }       /* tuples: stacked*/
+  .tuple .cell { border-right: none; border-bottom: 1px solid #333; }
+  .tuple .cell:last-child { border-bottom: none; }
+ 
+  .ptr { color: #0a58ca; }
+  .nil { color: #999; }
+  .error { color: #b00020; }
+</style>
+</head>
+<body>
+ 
+<h1>F# memory viewer</h1>
+<p>Choose one of your example JSON files:
+  <input type="file" id="picker" accept=".json"></p>
+<p id="message" class="error"></p>
+ 
+<h2>Code</h2>
+<pre id="code">(nothing loaded yet)</pre>
+ 
+<h2>Heap</h2>
+<div id="heap" class="row"></div>
+ 
+<h2>Stack</h2>
+<div id="stack" class="row"></div>
+ 
+<script>
+function describeSlot(slot) {
+    if("int" in slot) return { text: String(slot.int), css:"" }
+    if("ptr" in slot) return { text: "\u2192" + slot.ptr, css: "ptr" };
+    if("nil" in slot) return { text: "nil", css: "nil"};
+    return { text: "?", css: "" };
+}
+
+function makeBox(boxId, labelText, slots, extraClass) {
+    const box = document.createElement("div");
+    box.className = "box" + extraClass;
+    box.id = boxId;
+    
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = labelText;
+    box.appendChild(label);
+
+    const cells = document.createElement("div");
+    cells.classname = "cells";
+    for (const slot of slots) {
+        const info = describeSlot(slot);
+        const cell = document.createElement("div");
+        cell.textContent = info.text;
+        if("ptr" in slot) cell.dataset.target = slot.ptr; //saved for drawing arrows later
+        cells.appendChild(cell);
+    }
+    box.appendChild(cells);
+    return box;
+}
+
+function render(data) {
+    document.getElementById("code").textContent = data.code;
+
+    const heapDiv = document.getElementById("heap");
+    heapDiv.replaceChildren();
+    for (const obj of data.heap ) {
+        heapDiv.appendChild(
+            makeBox("box-" + obj.id, obj.id + " (" + obj.kind + ")", obj.slots, obj.kind));
+    }
+
+    const stackDiv = document.getElementsById("stack");
+    stackDiv.replaceChildren();
+    for (const item of data.stack) {
+        stackDiv.appendChild (
+            makeBox("stack-" + item.name, item.name, [item.slot], "variable"));
+    }
+}
+
+document.getElementById("picker").addEventListener("chagne", async (event) => {
+    const message = document.getElementById("message");
+    message.textcontent = "";
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+        const data = JSON.parse(await file.text());
+        render(data);
+    } catch (err) {
+        message.textContent = "Could not open that file: " + err.message;
+    }
+});
+
+</script>
+</body>
+</html>

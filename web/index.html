@@ -52,11 +52,11 @@ function describeSlot(slot) {
 
 function makeBox(boxId, labelText, slots, extraClass) {
     const box = document.createElement("div");
-    box.className = "box" + extraClass;
+    box.classname = "box " + extraClass;
     box.id = boxId;
     
     const label = document.createElement("div");
-    label.className = "label";
+    label.classname = "label";
     label.textContent = labelText;
     box.appendChild(label);
 
@@ -65,6 +65,7 @@ function makeBox(boxId, labelText, slots, extraClass) {
     for (const slot of slots) {
         const info = describeSlot(slot);
         const cell = document.createElement("div");
+        cell.className = "cell " + info.css;
         cell.textContent = info.text;
         if("ptr" in slot) cell.dataset.target = slot.ptr; //saved for drawing arrows later
         cells.appendChild(cell);
@@ -90,7 +91,7 @@ function render(data) {
             makeBox("box-" + obj.id, obj.id + " (" + obj.kind + ")", obj.slots, obj.kind));
     }
 
-    const stackDiv = document.getElementsById("stack");
+    const stackDiv = document.getElementById("stack");
     stackDiv.replaceChildren();
     for (const item of data.stack) {
         stackDiv.appendChild (
@@ -98,7 +99,7 @@ function render(data) {
     }
 }
 
-document.getElementById("picker").addEventListener("chagne", async (event) => {
+document.getElementById("picker").addEventListener("change", async (event) => {
     const message = document.getElementById("message");
     message.textcontent = "";
     const file = event.target.files[0];

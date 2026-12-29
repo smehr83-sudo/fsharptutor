@@ -24,10 +24,18 @@
   .ptr { color: #0a58ca; }
   .nil { color: #999; }
   .error { color: #b00020; }
+
+  #arrows { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 </style>
 </head>
 <body>
- 
+ <svg id="arrows">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="black" />
+    </marker>
+  </defs>
+</svg>
 <h1>F# memory layout</h1>
 <p>Choose one of your example JSON files:
   <input type="file" id="picker" accept=".json"></p>
@@ -86,6 +94,27 @@ function findTarget(cell) {
     return document.getElementById(targetId);
 }
 
+function drawLine(from, to) {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1",from.x);
+    line.setAttribute("x2", to.x);
+    line.setAttribute("y1", from.y);
+    line.setAttribute("y2", to.y);
+    line.setAttribute("stroke", "black");
+    line.setAttribute("marker-end", "url(#arrowhead)");
+    document.getElementById("arrows").appendChild(line);
+    
+}
+
+function drawArrows() {
+    document.querySelectorAll("#arrows line").forEach(line => line.remove());
+    const cells = document.querySelectorAll("[data-target]");
+    for (const cell of cells) {
+        const target = findTarget(cell);
+        drawLine(findMid(cell),findMid(target));
+    }
+}
+
 function render(data) {
     document.getElementById("code").textContent = data.code;
 
@@ -102,6 +131,7 @@ function render(data) {
         stackDiv.appendChild (
             makeBox("stack-" + item.name, item.name, [item.slot], "variable"));
     }
+    drawArrows();
 }
 
 document.getElementById("picker").addEventListener("change", async (event) => {

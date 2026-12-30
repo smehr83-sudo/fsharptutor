@@ -21,11 +21,12 @@
   .tuple .cell { border-right: none; border-bottom: 1px solid #333; }
   .tuple .cell:last-child { border-bottom: none; }
  
-  .ptr { color: #0a58ca; }
+  .ptr { color: #222; }
   .nil { color: #999; }
   .error { color: #b00020; }
 
   #arrows { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+  #heap-top { margin-bottom: 40px; }
 </style>
 </head>
 <body>
@@ -45,7 +46,9 @@
 <pre id="code">(nothing loaded yet)</pre>
  
 <h2>Heap</h2>
-<div id="heap" class="row"></div>
+<div id="heap-top" class="row"></div>
+<div id="heap-bottom" class="row"></div>
+
  
 <h2>Stack</h2>
 <div id="stack" class="row"></div>
@@ -53,7 +56,7 @@
 <script>
 function describeSlot(slot) {
     if("int" in slot) return { text: String(slot.int), css:"" }
-    if("ptr" in slot) return { text: "\u2192 " + slot.ptr, css: "ptr" };
+    if("ptr" in slot) return { text: "\u2022 ", css: "ptr" };
     if("nil" in slot) return { text: "nil", css: "nil"};
     return { text: "?", css: "" };
 }
@@ -128,11 +131,14 @@ function edgePoint(from, element) {
 function render(data) {
     document.getElementById("code").textContent = data.code;
 
-    const heapDiv = document.getElementById("heap");
-    heapDiv.replaceChildren();
+    const topRow = document.getElementById("heap-top");
+    const bottomRow = document.getElementById("heap-bottom")
+    topRow.replaceChildren();
+    bottomRow.replaceChildren();
     for (const obj of data.heap ) {
-        heapDiv.appendChild(
-            makeBox("box-" + obj.id, obj.id + " (" + obj.kind + ")", obj.slots, obj.kind));
+        const row = obj.kind === "listnode" ? bottomRow : topRow;
+        row.appendChild(
+            makeBox("box-" + obj.id, obj.kind, obj.slots, obj.kind));
     }
 
     const stackDiv = document.getElementById("stack");

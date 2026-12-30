@@ -60,16 +60,16 @@ function describeSlot(slot) {
 
 function makeBox(boxId, labelText, slots, extraClass) {
     const box = document.createElement("div");
-    box.classname = "box " + extraClass;
+    box.className = "box " + extraClass;
     box.id = boxId;
     
     const label = document.createElement("div");
-    label.classname = "label";
+    label.className = "label";
     label.textContent = labelText;
     box.appendChild(label);
 
     const cells = document.createElement("div");
-    cells.classname = "cells";
+    cells.className = "cells";
     for (const slot of slots) {
         const info = describeSlot(slot);
         const cell = document.createElement("div");
@@ -111,8 +111,18 @@ function drawArrows() {
     const cells = document.querySelectorAll("[data-target]");
     for (const cell of cells) {
         const target = findTarget(cell);
-        drawLine(findMid(cell),findMid(target));
+        const start = findMid(cell);
+        drawLine(start,edgePoint(start, target));
     }
+}
+
+function edgePoint(from, element) {
+    const rect = element.getBoundingClientRect();
+    const center = findMid(element);
+    const dx = center.x - from.x;
+    const dy = center.y - from.y;
+    const t = Math.min((rect.width / 2) / Math.abs(dx), (rect.height/2) / Math.abs(dy), 1);
+    return { x: center.x - dx * t, y: center.y - dy * t}
 }
 
 function render(data) {
